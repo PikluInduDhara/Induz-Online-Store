@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "Sajai Tomay — Boutique Store",
+  "short_name": "Sajai Tomay",
+  "description": "Shop handloom sarees, designer jewellery, and women’s ethnic dresses from Sajai Tomay with live stock and fast order tracking.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2874F0",
+  "orientation": "portrait",
+  "categories": ["shopping", "fashion", "lifestyle"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

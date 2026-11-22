@@ -1,0 +1,20 @@
+{
+  "spreadsheetId": "",
+  "spreadsheetTitle": "",
+  "lastSyncedAt": "",
+  "webhookUrl": "",
+  "autoSyncEnabled": false,
+  "tabs": {
+    "products": "products",
+    "orders": "orders",
+    "reviews": "Reviews",
+    "posSales": "pos_sales",
+    "banners": "banners"
+  },
+  "dirtyCounts": {
+    "products": 2,
+    "orders": 2,
+    "reviews": 0,
+    "posSales": 0
+  }
+}

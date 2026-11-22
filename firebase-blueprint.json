@@ -1,0 +1,276 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog SKU item with real-time stock and optional New Arrival flag.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number", "description": "Numeric sequential product ID" },
+        "productCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9_\\-]+$"
+        },
+        "name": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "mrp": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "size": { "type": "string", "maxLength": 64 },
+        "stock": { "type": "number" },
+        "image": { "type": "string", "maxLength": 500000 },
+        "category": { "type": "string", "maxLength": 100 },
+        "color": { "type": "string", "maxLength": 100 },
+        "video": { "type": "string", "maxLength": 1000 },
+        "isNewArrival": { "type": "boolean" },
+        "addedAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "productCode",
+        "name",
+        "mrp",
+        "sellingPrice",
+        "size",
+        "stock",
+        "image",
+        "category",
+        "color",
+        "video",
+        "isNewArrival",
+        "addedAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer or walk-in order line item with shipping PII restricted to Admin.",
+      "type": "object",
+      "properties": {
+        "rowId": { "type": "number" },
+        "id": { "type": "number" },
+        "customer": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "pincode": { "type": "string", "maxLength": 12 },
+        "state": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "product": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "size": { "type": "string", "maxLength": 64 },
+        "color": { "type": "string", "maxLength": 100 },
+        "quantity": { "type": "number" },
+        "total": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Accepted", "Packed", "Shipped", "Delivered", "Cancelled"]
+        },
+        "payment": { "type": "string", "enum": ["Yes", "No"] },
+        "paymentRef": { "type": "string", "maxLength": 120 },
+        "deliveryRef": { "type": "string", "maxLength": 200 },
+        "orderDate": { "type": "string", "maxLength": 40 },
+        "source": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "rowId",
+        "id",
+        "customer",
+        "phone",
+        "pincode",
+        "state",
+        "city",
+        "address",
+        "product",
+        "size",
+        "color",
+        "quantity",
+        "total",
+        "status",
+        "payment",
+        "paymentRef",
+        "deliveryRef",
+        "orderDate",
+        "createdAt"
+      ]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Non-PII order status lookup keyed by phone_orderId for customer order tracking.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "number" },
+        "customer": { "type": "string", "maxLength": 120 },
+        "product": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "size": { "type": "string", "maxLength": 64 },
+        "color": { "type": "string", "maxLength": 100 },
+        "quantity": { "type": "number" },
+        "total": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Accepted", "Packed", "Shipped", "Delivered", "Cancelled"]
+        },
+        "payment": { "type": "string", "enum": ["Yes", "No"] },
+        "deliveryRef": { "type": "string", "maxLength": 200 },
+        "orderDate": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderId",
+        "customer",
+        "product",
+        "size",
+        "color",
+        "quantity",
+        "total",
+        "status",
+        "payment",
+        "deliveryRef",
+        "orderDate",
+        "updatedAt"
+      ]
+    },
+    "PosSale": {
+      "title": "PosSale",
+      "description": "Walk-in POS invoice line record restricted to Admin.",
+      "type": "object",
+      "properties": {
+        "billId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "date": { "type": "string", "maxLength": 40 },
+        "customer": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "productCode": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "product": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "size": { "type": "string", "maxLength": 64 },
+        "color": { "type": "string", "maxLength": 100 },
+        "qty": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "total": { "type": "number" },
+        "payment": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "billId",
+        "date",
+        "customer",
+        "phone",
+        "productCode",
+        "product",
+        "size",
+        "color",
+        "qty",
+        "unitPrice",
+        "total",
+        "payment",
+        "createdAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified order product rating and comment.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "number" },
+        "customer": { "type": "string", "maxLength": 120 },
+        "product": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "rating": { "type": "number" },
+        "review": { "type": "string", "maxLength": 1500 },
+        "date": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderId",
+        "customer",
+        "product",
+        "rating",
+        "review",
+        "date",
+        "createdAt"
+      ]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Homepage promotional carousel banner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "image": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "title": { "type": "string", "maxLength": 200 }
+      },
+      "required": ["id", "image"]
+    },
+    "StoreCounters": {
+      "title": "StoreCounters",
+      "description": "Atomic sequential ID counters for orders, POS bills, and products.",
+      "type": "object",
+      "properties": {
+        "lastOrderId": { "type": "number" },
+        "lastOrderRowId": { "type": "number" },
+        "lastPosBillNo": { "type": "number" },
+        "lastProductId": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "lastOrderId",
+        "lastOrderRowId",
+        "lastPosBillNo",
+        "lastProductId",
+        "updatedAt"
+      ]
+    },
+    "StoreCampaign": {
+      "title": "StoreCampaign",
+      "description": "Festive season banner and optional storewide/category discount campaign configuration.",
+      "type": "object",
+      "properties": {
+        "mode": { "type": "string", "enum": ["auto", "manual", "off"] },
+        "selectedFestiveId": { "type": "string", "maxLength": 64 },
+        "autoUpgradeBanner": { "type": "boolean" },
+        "extraDiscountPercent": { "type": "number" },
+        "extraDiscountCategory": { "type": "string", "maxLength": 100 },
+        "customHeadline": { "type": "string", "maxLength": 140 },
+        "customSubtitle": { "type": "string", "maxLength": 240 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "mode",
+        "selectedFestiveId",
+        "autoUpgradeBanner",
+        "extraDiscountPercent",
+        "extraDiscountCategory",
+        "customHeadline",
+        "customSubtitle",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public storefront catalog items with real-time stock and New Arrival flag."
+    },
+    "/orders/{orderDocId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Admin-readable order line items containing customer delivery PII."
+    },
+    "/order_tracking/{trackingId}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Non-PII order status tracking entries looked up directly by phone_orderId."
+    },
+    "/pos_sales/{saleId}": {
+      "schema": { "$ref": "#/entities/PosSale" },
+      "description": "Walk-in POS sales history restricted to Admin."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer product ratings and reviews."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Storefront promotional banners."
+    },
+    "/store_meta/{metaId}": {
+      "schema": { "$ref": "#/entities/StoreCounters" },
+      "description": "Sequential store counters (counters) and festive campaign settings (campaign)."
+    }
+  }
+}
