@@ -7,3 +7,7 @@ pillow>=10.4.0
 fpdf2>=2.7.9
 qrcode>=7.4.2
 google-genai>=1.0.0
+pgeocode
+reportlab
+oauth2client
+streamlit-image-carousel==0.0.11
